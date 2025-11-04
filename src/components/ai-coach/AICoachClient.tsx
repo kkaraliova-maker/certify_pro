@@ -1,3 +1,4 @@
+// This component is no longer used by the new AI Coach page UI.
 'use client';
 
 import { useFormState, useFormStatus } from 'react-dom';

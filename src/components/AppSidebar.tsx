@@ -25,11 +25,11 @@ import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: '1' },
-  { href: '/workplace', icon: Briefcase, label: '2' },
-  { href: '/ai-coach', icon: Sparkles, label: '3' },
-  { href: '/messages', icon: MessageSquare, label: '4' },
-  { href: '/library', icon: Book, label: '5' },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/workplace', icon: Briefcase, label: 'Workplace' },
+  { href: '/ai-coach', icon: Sparkles, label: 'AI certification coach' },
+  { href: '/messages', icon: MessageSquare, label: 'Messages' },
+  { href: '/library', icon: Book, label: 'Library' },
 ];
 
 const settingsNav = [
@@ -111,5 +111,3 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
-
-    

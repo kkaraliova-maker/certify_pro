@@ -556,26 +556,15 @@ const SidebarMenuButton = React.forwardRef<
     )
 
     if (!tooltip) {
-      return (
-        <Comp
-          ref={ref}
-          data-sidebar="menu-button"
-          data-size={size}
-          data-active={isActive}
-          className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
-          {...props}
-        >
-          {children}
-        </Comp>
-      );
+      return button;
     }
-    
+
     if (typeof tooltip === 'string') {
       tooltip = {
         children: tooltip,
       };
     }
-    
+
     return (
       <Tooltip>
         <TooltipTrigger asChild>{button}</TooltipTrigger>

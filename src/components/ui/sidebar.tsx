@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
+import { Slot, Slottable } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
 import { PanelLeft } from "lucide-react"
 
@@ -541,20 +541,7 @@ const SidebarMenuButton = React.forwardRef<
   ) => {
     const Comp = asChild ? Slot : "button"
     const { isMobile, state } = useSidebar()
-    
-    const [isClient, setIsClient] = React.useState(false)
-    React.useEffect(() => {
-        setIsClient(true)
-    }, [])
 
-    const childNodes = React.Children.toArray(children);
-    const icon = childNodes.find(
-      (child) => React.isValidElement(child) && child.type !== 'span'
-    );
-    const label = childNodes.find(
-      (child) => React.isValidElement(child) && child.type === 'span'
-    );
-    
     const button = (
       <Comp
         ref={ref}
@@ -564,13 +551,7 @@ const SidebarMenuButton = React.forwardRef<
         className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
         {...props}
       >
-        {icon}
-        {React.isValidElement(label) && React.cloneElement(label as React.ReactElement<any>, {
-            className: cn(
-                (label.props as any).className,
-                isClient && "group-data-[collapsible=icon]:hidden"
-            ),
-        })}
+        <Slottable>{children}</Slottable>
       </Comp>
     )
 

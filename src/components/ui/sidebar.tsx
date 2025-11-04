@@ -552,14 +552,6 @@ const SidebarMenuButton = React.forwardRef<
         {...props}
       >
         {children}
-        <span
-          className={cn(
-            "truncate",
-            state === "collapsed" && "hidden"
-          )}
-        >
-          {Array.isArray(children) ? children[1] : null}
-        </span>
       </Comp>
     )
 

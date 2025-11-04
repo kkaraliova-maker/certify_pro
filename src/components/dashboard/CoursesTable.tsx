@@ -61,7 +61,7 @@ export function CoursesTable() {
           <TableHead>Teacher</TableHead>
           <TableHead className="w-[150px]">Progress</TableHead>
           <TableHead>Next Lesson</TableHead>
-          <TableHead className="text-right"></TableHead>
+          <TableHead className="text-right">Next Steps</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

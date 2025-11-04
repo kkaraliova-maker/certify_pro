@@ -568,7 +568,7 @@ const SidebarMenuButton = React.forwardRef<
         {React.isValidElement(label) && React.cloneElement(label as React.ReactElement<any>, {
             className: cn(
                 (label.props as any).className,
-                isClient && "group-data-[collapsible=icon]:hidden"
+                "group-data-[collapsible=icon]:hidden"
             ),
         })}
       </Comp>
@@ -768,5 +768,3 @@ export {
   SidebarTrigger,
   useSidebar,
 }
-
-    

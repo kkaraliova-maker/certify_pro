@@ -68,7 +68,7 @@ export function AppSidebar() {
                   tooltip={item.label}
                 >
                   <item.icon />
-                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  <span>{item.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -85,7 +85,7 @@ export function AppSidebar() {
                   tooltip={item.label}
                 >
                   <item.icon />
-                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  <span>{item.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/AppSidebar';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -30,13 +30,13 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <SidebarProvider>
-          <div className="flex min-h-screen">
             <AppSidebar />
-            <main className="flex-1">{children}</main>
-          </div>
+            <SidebarInset>{children}</SidebarInset>
         </SidebarProvider>
         <Toaster />
       </body>
     </html>
   );
 }
+
+    

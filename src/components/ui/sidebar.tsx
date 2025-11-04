@@ -556,13 +556,13 @@ const SidebarMenuButton = React.forwardRef<
     )
 
     if (!tooltip) {
-      return button;
+      return button
     }
 
-    if (typeof tooltip === 'string') {
+    if (typeof tooltip === "string") {
       tooltip = {
         children: tooltip,
-      };
+      }
     }
 
     return (
@@ -571,11 +571,13 @@ const SidebarMenuButton = React.forwardRef<
         <TooltipContent
           side="right"
           align="center"
-          hidden={state !== 'collapsed' || isMobile}
+          hidden={state !== "collapsed" || isMobile}
           {...tooltip}
-        />
+        >
+          {tooltip.children}
+        </TooltipContent>
       </Tooltip>
-    );
+    )
   }
 )
 SidebarMenuButton.displayName = "SidebarMenuButton"

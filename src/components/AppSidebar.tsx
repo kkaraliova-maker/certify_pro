@@ -25,11 +25,11 @@ import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 const navItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/workplace', icon: Briefcase, label: 'Workplace' },
-  { href: '/ai-coach', icon: Sparkles, label: 'AI certification coach' },
-  { href: '/messages', icon: MessageSquare, label: 'Messages' },
-  { href: '/library', icon: Book, label: 'Library' },
+  { href: '/dashboard', icon: LayoutDashboard, label: '1' },
+  { href: '/workplace', icon: Briefcase, label: '2' },
+  { href: '/ai-coach', icon: Sparkles, label: '3' },
+  { href: '/messages', icon: MessageSquare, label: '4' },
+  { href: '/library', icon: Book, label: '5' },
 ];
 
 const settingsNav = [
@@ -62,7 +62,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href}>
+              <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
                   isActive={pathname.startsWith(item.href)}
                   tooltip={item.label}
@@ -79,7 +79,7 @@ export function AppSidebar() {
         <SidebarMenu>
           {settingsNav.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href}>
+              <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={item.label}

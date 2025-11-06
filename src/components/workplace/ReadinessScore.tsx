@@ -34,7 +34,7 @@ export function ReadinessScore() {
         </ResponsiveContainer>
         <div className="absolute flex flex-col items-center">
           <span className="text-5xl font-bold tracking-tight">{score}</span>
-          <span className="text-sm text-muted-foreground">Readiness</span>
+          <span className="text-sm text-muted-foreground mt-1">Readiness</span>
         </div>
       </div>
       <div className="text-center">

@@ -13,6 +13,17 @@ import { PrepPlan } from '@/components/workplace/PrepPlan';
 import { ReadinessScore } from '@/components/workplace/ReadinessScore';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 
 const goals = [
   'Break down skill gaps',
@@ -31,6 +42,14 @@ export default function WorkplacePage() {
     });
   };
 
+  const handleSetGoal = () => {
+    toast({
+      title: 'Goal Saved (Demo)',
+      description: 'Your new goal has been saved.',
+    });
+  };
+
+
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
@@ -42,9 +61,47 @@ export default function WorkplacePage() {
             Your personalized certification prep plan.
           </p>
         </div>
-        <Button>
-          <Flag className="mr-2 h-4 w-4" /> Set a Goal
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button>
+              <Flag className="mr-2 h-4 w-4" /> Set a Goal
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Set Your Certification Goal</DialogTitle>
+              <DialogDescription>
+                Define your target and let the AI coach tailor your plan.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="certification" className="text-right">
+                  Certification
+                </Label>
+                <Input
+                  id="certification"
+                  defaultValue="Project Management Professional"
+                  className="col-span-3"
+                />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="target-date" className="text-right">
+                  Target Date
+                </Label>
+                <Input
+                  id="target-date"
+                  type="date"
+                  defaultValue={new Date(new Date().setMonth(new Date().getMonth() + 6)).toISOString().split('T')[0]}
+                  className="col-span-3"
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button type="submit" onClick={handleSetGoal}>Save changes</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">

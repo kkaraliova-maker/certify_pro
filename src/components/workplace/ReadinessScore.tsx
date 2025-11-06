@@ -27,7 +27,7 @@ export function ReadinessScore() {
             <RadialBar
               background
               dataKey="value"
-              cornerRadius={10}
+              cornerRadius={15}
               fill="hsl(var(--primary))"
             />
           </RadialBarChart>

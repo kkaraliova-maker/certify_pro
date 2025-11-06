@@ -53,7 +53,7 @@ const planData = [
       {
         id: 'w2-t2',
         title: 'Read "A Guide to the Project Management Body of Knowledge"',
-        type 'course',
+        type: 'course',
         completed: false,
       },
       {

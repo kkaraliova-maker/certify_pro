@@ -1,6 +1,6 @@
 'use client';
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Cell } from 'recharts';
 
 const data = [
   { name: 'Mon', value: 3 },
@@ -37,7 +37,7 @@ export function ActivityChart() {
           barSize={20}
         >
             {data.map((entry, index) => (
-                <rect key={`bar-${index}`} fill={entry.name === 'Thu' ? 'hsl(var(--primary))' : 'hsl(var(--secondary))'} x={index * 20} y={10} width={20} height={10} />
+                <Cell key={`cell-${index}`} fill={entry.name === 'Thu' ? 'hsl(var(--primary))' : 'hsl(var(--secondary))'} />
             ))}
         </Bar>
       </BarChart>

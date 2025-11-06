@@ -23,6 +23,12 @@
       "description": "Avatar for David Rodriguez",
       "imageUrl": "https://images.unsplash.com/photo-1583692331507-fc0bd348695d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW4lMjBmYWNlfGVufDB8fHx8MTc2MjEzMzIwNXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "man face"
+    },
+    {
+      "id": "calendar-icon",
+      "description": "Illustration of a calendar",
+      "imageUrl": "https://images.unsplash.com/photo-1703300450387-047da16a89c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjYWxlbmRhciUyMGlsbHVzdHJhdGlvbnxlbnwwfHx8fDE3NjI0NjkxMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calendar illustration"
     }
   ]
 }

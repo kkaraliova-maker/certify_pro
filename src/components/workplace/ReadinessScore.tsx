@@ -9,7 +9,7 @@ const passLikelihood = 91;
 export function ReadinessScore() {
   return (
     <div className="space-y-4">
-      <div className="relative flex justify-center items-center h-40">
+      <div className="relative flex justify-center items-center h-48">
         <ResponsiveContainer width="100%" height="100%">
           <RadialBarChart
             innerRadius="65%"

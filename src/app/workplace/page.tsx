@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -6,10 +8,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Check, Dot, Flag, Target } from 'lucide-react';
+import { Check, Flag, Target } from 'lucide-react';
 import { PrepPlan } from '@/components/workplace/PrepPlan';
 import { ReadinessScore } from '@/components/workplace/ReadinessScore';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 const goals = [
   'Break down skill gaps',
@@ -19,6 +22,15 @@ const goals = [
 ];
 
 export default function WorkplacePage() {
+  const { toast } = useToast();
+
+  const handleSyncCalendar = () => {
+    toast({
+      title: 'Demo Mode',
+      description: 'This function is not available in demo mode.',
+    });
+  };
+
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between">
@@ -82,18 +94,33 @@ export default function WorkplacePage() {
             </CardContent>
           </Card>
           <Card className="bg-primary text-primary-foreground overflow-hidden">
-             <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                    <div>
-                        <h3 className="text-lg font-semibold">Need a break?</h3>
-                        <p className="text-sm opacity-80">Sync your calendar to get smart nudges.</p>
-                        <Button variant="secondary" size="sm" className="mt-4">Sync Calendar</Button>
-                    </div>
-                    <div className="relative h-24 w-24">
-                        <Image src="https://picsum.photos/seed/calendar-icon/200/200" alt="Calendar" fill data-ai-hint="calendar illustration" className="object-contain" />
-                    </div>
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold">Need a break?</h3>
+                  <p className="text-sm opacity-80">
+                    Sync your calendar to get smart nudges.
+                  </p>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="mt-4"
+                    onClick={handleSyncCalendar}
+                  >
+                    Sync Calendar
+                  </Button>
                 </div>
-             </CardContent>
+                <div className="relative h-24 w-24">
+                  <Image
+                    src="https://picsum.photos/seed/calendar-icon/200/200"
+                    alt="Calendar"
+                    fill
+                    data-ai-hint="calendar illustration"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            </CardContent>
           </Card>
         </div>
       </div>

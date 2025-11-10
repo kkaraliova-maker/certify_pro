@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -5,13 +7,16 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
-  Clock,
   GraduationCap,
+  Clock,
   ClipboardCheck,
-  BarChart,
 } from 'lucide-react';
 import { CoursesTable } from '@/components/dashboard/CoursesTable';
 import { ScheduleCalendar } from '@/components/dashboard/ScheduleCalendar';
+import { useState } from 'react';
+import { ScheduleDetails } from '@/components/dashboard/ScheduleDetails';
+import { scheduleData, ScheduleItem } from '@/components/dashboard/data';
+import { format }s 'date-fns';
 
 const metricItems = [
   {
@@ -38,6 +43,22 @@ const metricItems = [
 ];
 
 export default function DashboardPage() {
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(
+    new Date()
+  );
+  const [selectedEvents, setSelectedEvents] = useState<ScheduleItem[]>([]);
+
+  const handleDateSelect = (date: Date | undefined) => {
+    setSelectedDate(date);
+    if (date) {
+        const dateString = format(date, 'yyyy-MM-dd');
+        const events = scheduleData[dateString] || [];
+        setSelectedEvents(events);
+    } else {
+        setSelectedEvents([]);
+    }
+  };
+
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
       <div className="flex items-center justify-between space-y-2">
@@ -49,7 +70,9 @@ export default function DashboardPage() {
         {metricItems.map((item) => (
           <Card key={item.title}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{item.title}</CardTitle>
+              <CardTitle className="text-sm font-medium">
+                {item.title}
+              </CardTitle>
               <item.icon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
@@ -80,8 +103,12 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Schedule</CardTitle>
           </CardHeader>
-          <CardContent>
-            <ScheduleCalendar />
+          <CardContent className="space-y-4">
+            <ScheduleCalendar 
+              selected={selectedDate}
+              onSelect={handleDateSelect}
+            />
+            <ScheduleDetails date={selectedDate} events={selectedEvents} />
           </CardContent>
         </Card>
       </div>

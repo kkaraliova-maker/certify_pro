@@ -1,25 +1,23 @@
 'use client';
 
-import { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
+import { scheduleData } from './data';
+import { parseISO } from 'date-fns';
 
-export function ScheduleCalendar() {
-  const [date, setDate] = useState<Date | undefined>(new Date());
-  
-  // Example dates for classes/deadlines
-  const eventDates = [
-    new Date(new Date().setDate(new Date().getDate() + 2)),
-    new Date(new Date().setDate(new Date().getDate() + 5)),
-    new Date(new Date().setDate(new Date().getDate() + 10)),
-    new Date(new Date().setDate(new Date().getDate() - 3)),
-  ];
+type ScheduleCalendarProps = {
+    selected: Date | undefined;
+    onSelect: (date: Date | undefined) => void;
+}
+
+export function ScheduleCalendar({ selected, onSelect }: ScheduleCalendarProps) {
+  const eventDates = Object.keys(scheduleData).map(dateStr => parseISO(dateStr));
 
   return (
     <div className="flex justify-center">
       <Calendar
         mode="single"
-        selected={date}
-        onSelect={setDate}
+        selected={selected}
+        onSelect={onSelect}
         className="rounded-md border"
         modifiers={{
             events: eventDates

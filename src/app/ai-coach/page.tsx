@@ -67,7 +67,7 @@ export default function AiCoachPage() {
       
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => {
-            const Icon = icons[stat.icon as keyof typeof icons] || 'div';
+            const Icon = icons[stat.icon as keyof typeof icons];
             const SheetContentComponent = sheetContentMap[stat.title];
             return (
                 <Sheet key={stat.title}>
@@ -75,7 +75,7 @@ export default function AiCoachPage() {
                         <Card className={`${stat.color} border-0 cursor-pointer hover:ring-2 hover:ring-primary/50 transition-all`}>
                             <CardHeader className="pb-2">
                                 <CardTitle className="text-sm font-medium flex items-center gap-2">
-                                    <Icon className="h-5 w-5" />
+                                    {Icon && <Icon className="h-5 w-5" />}
                                     {stat.title}
                                 </CardTitle>
                             </CardHeader>

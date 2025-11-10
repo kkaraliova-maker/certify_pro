@@ -16,7 +16,7 @@ import { ScheduleCalendar } from '@/components/dashboard/ScheduleCalendar';
 import { useState } from 'react';
 import { ScheduleDetails } from '@/components/dashboard/ScheduleDetails';
 import { scheduleData, ScheduleItem } from '@/components/dashboard/data';
-import { format }s 'date-fns';
+import { format } from 'date-fns';
 
 const metricItems = [
   {

@@ -42,8 +42,8 @@ const libraryContent = {
         ],
       },
     ],
-    image: 'https://picsum.photos/seed/management/600/800',
-    imageHint: 'office management',
+    image: 'https://picsum.photos/seed/business-strategy/600/800',
+    imageHint: 'business strategy',
   },
   'Project Management Professional': {
     title: 'Chapter 12: Risk Management in Project Environments',
@@ -72,8 +72,8 @@ const libraryContent = {
         ],
       },
     ],
-    image: 'https://picsum.photos/seed/project-planning/600/800',
-    imageHint: 'planning board',
+    image: 'https://picsum.photos/seed/gantt-chart/600/800',
+    imageHint: 'gantt chart',
   },
   'Leadership and team development': {
     title: 'Chapter 8: Developing High-Performing Teams',
@@ -91,8 +91,8 @@ const libraryContent = {
         text: 'Different situations call for different styles of leadership. Autocratic, democratic, and laissez-faire are three common styles, each with its own set of strengths and weaknesses.',
       },
     ],
-    image: 'https://picsum.photos/seed/leadership/600/800',
-    imageHint: 'team meeting',
+    image: 'https://picsum.photos/seed/team-collaboration/600/800',
+    imageHint: 'team collaboration',
   },
   'Diversity training': {
     title: 'Chapter 3: The Importance of a Diverse Workforce',
@@ -115,8 +115,8 @@ const libraryContent = {
         ],
       },
     ],
-    image: 'https://picsum.photos/seed/diversity/600/800',
-    imageHint: 'diverse team',
+    image: 'https://picsum.photos/seed/inclusive-workplace/600/800',
+    imageHint: 'inclusive workplace',
   },
 };
 
@@ -209,6 +209,7 @@ export default function LibraryPage() {
                     width={120}
                     height={120}
                     className="absolute bottom-0 right-0"
+                    data-ai-hint="mascot animal"
                  />
               </div>
             </div>

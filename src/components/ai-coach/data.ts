@@ -1,0 +1,153 @@
+
+export const stats = [
+  {
+    title: 'Lectures',
+    status: 'Fully studied',
+    value: 67,
+    total: 120,
+    color: 'bg-blue-100 dark:bg-blue-900',
+    icon: 'LecturesIcon',
+  },
+  {
+    title: 'Exams',
+    status: 'Awaiting',
+    value: 32,
+    total: 70,
+    color: 'bg-gray-100 dark:bg-gray-800',
+    icon: 'ExamsIcon',
+  },
+  {
+    title: 'Exercises',
+    status: 'Postponed for later study',
+    value: 11,
+    total: 56,
+    color: 'bg-yellow-100 dark:bg-yellow-900',
+    icon: 'ExercisesIcon',
+  },
+  {
+    title: 'Tests',
+    status: 'Awaiting',
+    value: 8,
+    total: 18,
+    color: 'bg-gray-100 dark:bg-gray-800',
+    icon: 'TestsIcon',
+  },
+];
+
+export const activityItems = [
+  { time: '11:00', task: 'In simple terms' },
+  { time: '13:00', task: 'One step closer to the goal' },
+  { time: '15:00', task: 'It is easy!' },
+  { time: '17:00', task: "Let's finish!" },
+];
+
+export const chatMessages = [
+    {
+        isMe: true,
+        text: 'Can you give me some feedback on my practice essay about risk management?',
+        time: '3:30 PM',
+    },
+    {
+        isMe: false,
+        text: "Of course! I'd be happy to. Please paste the essay here, and I can give you some pointers on clarity, structure, and how well it aligns with the certification topics.",
+        time: '3:31 PM',
+    },
+    {
+        isMe: true,
+        text: 'Great, thanks! Here it is...',
+        time: '3:32 PM',
+    }
+]
+
+function LecturesIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v15H6.5A2.5 2.5 0 0 1 4 14.5V4A2.5 2.5 0 0 1 6.5 2z"/>
+    </svg>
+  );
+}
+
+function ExamsIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+      <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m13.2 8.9-1.55 2.3-1.55-2.3a.94.94 0 0 1 1.55-1.4.94.94 0 0 1 1.55 1.4Z"/>
+        <path d="M2.99 12A9 9 0 0 0 12 21a9 9 0 0 0 9.01-9"/>
+        <path d="M12 3a9 9 0 0 0-9 9"/>
+      </svg>
+    );
+}
+
+function ExercisesIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+    );
+}
+
+function TestsIcon(props: React.SVGProps<SVGSVGElement>) {
+    return (
+        <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+        </svg>
+    );
+}
+
+export const icons = { LecturesIcon, ExamsIcon, ExercisesIcon, TestsIcon };
+
+export const lecturesData = [
+    {
+      semester: 'Semester 1: Foundations',
+      lectures: [
+        { title: 'Introduction to Project Management', status: 'completed' },
+        { title: 'Project Lifecycle and Organization', status: 'completed' },
+        { title: 'Project Management Processes', status: 'in_progress' },
+      ],
+    },
+    {
+      semester: 'Semester 2: Core Knowledge Areas',
+      lectures: [
+        { title: 'Project Integration Management', status: 'not_started' },
+        { title: 'Project Scope Management', status: 'not_started' },
+        { title: 'Project Schedule Management', status: 'not_started' },
+      ],
+    },
+];
+  
+export const examsData = {
+    passed: [
+        { title: 'Midterm Exam 1', score: '88%' },
+        { title: 'Quiz: Agile Principles', score: '92%' },
+    ],
+    awaiting: [
+        { title: 'Final Exam', deadline: '2024-07-20' },
+        { title: 'Case Study Submission', deadline: '2024-07-25' },
+    ],
+};
+
+export const exercisesData = {
+    passed: [
+        { title: 'Exercise 1: WBS Creation', score: '95%' },
+        { title: 'Exercise 2: Risk Register', score: '89%' },
+    ],
+    awaiting: [
+        { title: 'Exercise 3: Stakeholder Analysis', deadline: '2024-07-15' },
+        { title: 'Exercise 4: Budget Estimation', deadline: '2024-07-22' },
+    ],
+};
+
+export const testsData = {
+    passed: [
+        { title: 'Test 1: Project Initiation', score: '85%' },
+    ],
+    awaiting: [
+        { title: 'Test 2: Scope and Schedule', deadline: '2024-07-18' },
+        { title: 'Test 3: Cost and Quality', deadline: '2024-07-30' },
+    ],
+};

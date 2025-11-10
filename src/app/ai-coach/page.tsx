@@ -1,4 +1,4 @@
-import { Bell, HelpCircle, MessageCircle } from 'lucide-react';
+import { Bell, HelpCircle, MessageCircle, Paperclip, Send, Smile } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -10,6 +10,16 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ActivityChart } from '@/components/ai-coach/ActivityChart';
 import { SkillsChart } from '@/components/ai-coach/SkillsChart';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import { Input } from '@/components/ui/input';
 
 const stats = [
   {
@@ -52,6 +62,24 @@ const activityItems = [
   { time: '15:00', task: 'It is easy!' },
   { time: '17:00', task: 'Let\'s finish!' },
 ];
+
+const chatMessages = [
+    {
+        isMe: true,
+        text: 'Can you give me some feedback on my practice essay about risk management?',
+        time: '3:30 PM',
+    },
+    {
+        isMe: false,
+        text: 'Of course! I\'d be happy to. Please paste the essay here, and I can give you some pointers on clarity, structure, and how well it aligns with the certification topics.',
+        time: '3:31 PM',
+    },
+    {
+        isMe: true,
+        text: 'Great, thanks! Here it is...',
+        time: '3:32 PM',
+    }
+]
 
 function LecturesIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -179,14 +207,59 @@ export default function AiCoachPage() {
         </Card>
       </div>
 
-      <div className="fixed bottom-8 right-8 group">
-        <Button size="icon" className="rounded-full w-14 h-14 shadow-lg">
-            <MessageCircle className="h-7 w-7" />
-        </Button>
-        <div className="absolute bottom-full right-0 mb-2 hidden group-hover:block bg-foreground text-background text-sm rounded-md px-3 py-2 whitespace-nowrap shadow-lg">
-            Need help polishing your essay?
-        </div>
-      </div>
+      <Sheet>
+        <SheetTrigger asChild>
+          <div className="fixed bottom-8 right-8 group">
+            <Button size="icon" className="rounded-full w-14 h-14 shadow-lg">
+                <MessageCircle className="h-7 w-7" />
+            </Button>
+          </div>
+        </SheetTrigger>
+        <SheetContent className="w-full sm:max-w-md p-0 flex flex-col">
+            <SheetHeader className="p-6 pb-4">
+                <SheetTitle>Chat with AI Coach</SheetTitle>
+                <SheetDescription>Get instant help with your certification questions.</SheetDescription>
+            </SheetHeader>
+            <div className="flex-1 p-6 space-y-6 overflow-y-auto bg-gray-50 dark:bg-gray-900/50">
+              {chatMessages.map((msg, index) => (
+                  <div key={index} className={`flex items-end gap-2 ${msg.isMe ? 'justify-end' : ''}`}>
+                      {!msg.isMe && (
+                          <Avatar className="h-8 w-8">
+                              <AvatarImage src="https://storage.googleapis.com/stabl-media/misc/raccoon.png" alt="AI Coach" data-ai-hint="mascot illustration" />
+                              <AvatarFallback>AI</AvatarFallback>
+                          </Avatar>
+                      )}
+                      <div className={`max-w-xs p-3 rounded-lg ${msg.isMe ? 'bg-primary text-primary-foreground rounded-br-none' : 'bg-card border rounded-bl-none'}`}>
+                          <p className="text-sm">{msg.text}</p>
+                          <p className="text-xs text-right mt-1 opacity-70">{msg.time}</p>
+                      </div>
+                       {msg.isMe && (
+                          <Avatar className="h-8 w-8">
+                              <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="Emerson Philips" data-ai-hint="person face" />
+                              <AvatarFallback>EP</AvatarFallback>
+                          </Avatar>
+                      )}
+                  </div>
+              ))}
+            </div>
+            <SheetFooter className="p-4 border-t bg-card">
+              <div className="relative">
+                <Input placeholder="Type a message..." className="pr-24" />
+                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Smile className="h-5 w-5 text-muted-foreground" />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <Paperclip className="h-5 w-5 text-muted-foreground" />
+                  </Button>
+                  <Button size="sm">
+                    <Send className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

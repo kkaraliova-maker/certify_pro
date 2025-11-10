@@ -13,7 +13,9 @@ import {
   ClipboardCheck,
   Lightbulb,
   Video,
+  Calendar,
 } from 'lucide-react';
+import { format } from 'date-fns';
 
 const planData = [
   {
@@ -25,18 +27,21 @@ const planData = [
         title: 'Complete "Intro to Project Management" course',
         type: 'course',
         completed: true,
+        dueDate: new Date(new Date().setDate(new Date().getDate() - 5)),
       },
       {
         id: 'w1-t2',
         title: 'Watch video series on Agile methodologies',
         type: 'video',
         completed: true,
+        dueDate: new Date(new Date().setDate(new Date().getDate() - 2)),
       },
       {
         id: 'w1-t3',
         title: 'Review key terms and definitions',
         type: 'review',
         completed: false,
+        dueDate: new Date(),
       },
     ],
   },
@@ -49,18 +54,21 @@ const planData = [
         title: 'Practice Exam 1: Identify knowledge gaps',
         type: 'exam',
         completed: false,
+        dueDate: new Date(new Date().setDate(new Date().getDate() + 7)),
       },
       {
         id: 'w2-t2',
         title: 'Read "A Guide to the Project Management Body of Knowledge"',
         type: 'course',
         completed: false,
+        dueDate: new Date(new Date().setDate(new Date().getDate() + 10)),
       },
       {
         id: 'w2-t3',
         title: 'Analyze case study on project failure and recovery',
         type: 'review',
         completed: false,
+        dueDate: new Date(new Date().setDate(new Date().getDate() + 14)),
       },
     ],
   },
@@ -73,18 +81,21 @@ const planData = [
             title: 'Take two full-length mock exams',
             type: 'exam',
             completed: false,
+            dueDate: new Date(new Date().setDate(new Date().getDate() + 21)),
         },
         {
             id: 'w3-t2',
             title: 'Focus on weak areas identified in mock exams',
             type: 'review',
             completed: false,
+            dueDate: new Date(new Date().setDate(new Date().getDate() + 25)),
         },
         {
             id: 'w3-t3',
             title: 'Final review of all notes and materials',
             type: 'course',
             completed: false,
+            dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
         }
     ]
   }
@@ -122,16 +133,22 @@ export function PrepPlan() {
                       className="mt-1"
                     />
                     <div className="grid gap-1.5">
-                      <label
-                        htmlFor={task.id}
-                        className={`font-medium leading-none ${
-                          task.completed
-                            ? 'line-through text-muted-foreground'
-                            : ''
-                        }`}
-                      >
-                        {task.title}
-                      </label>
+                      <div className="flex flex-col">
+                        <label
+                          htmlFor={task.id}
+                          className={`font-medium leading-none ${
+                            task.completed
+                              ? 'line-through text-muted-foreground'
+                              : ''
+                          }`}
+                        >
+                          {task.title}
+                        </label>
+                        <div className="flex items-center text-xs text-muted-foreground mt-1">
+                          <Calendar className="mr-1 h-3 w-3" />
+                          Due: {format(task.dueDate, 'MMM dd, yyyy')}
+                        </div>
+                      </div>
                       <Badge
                         variant="outline"
                         className="w-fit"

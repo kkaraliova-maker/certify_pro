@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpenCheck, Heart, Bookmark, AlertTriangle } from 'lucide-react';
+import { BookOpenCheck, Heart, Bookmark } from 'lucide-react';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 
@@ -20,8 +20,110 @@ const tabs = [
   'Diversity training',
 ];
 
+const libraryContent = {
+  'Management 101': {
+    title: 'Chapter 5: Core Principles of Management',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Effective management is the cornerstone of a successful organization. It involves planning, organizing, leading, and controlling resources to achieve specific goals. This chapter introduces the fundamental principles that guide managers in their day-to-day responsibilities.',
+      },
+      {
+        type: 'h3',
+        text: '5.1 The Four Functions of Management',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Planning: Defining goals, establishing strategies, and developing plans to coordinate activities.',
+          'Organizing: Determining what needs to be done, how it will be done, and who is to do it.',
+          'Leading: Motivating, leading, and any other actions involved in dealing with people.',
+          'Controlling: Monitoring activities to ensure they are accomplished as planned.',
+        ],
+      },
+    ],
+    image: 'https://picsum.photos/seed/management/600/800',
+    imageHint: 'office management',
+  },
+  'Project Management Professional': {
+    title: 'Chapter 12: Risk Management in Project Environments',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Risk management is a critical component of effective project management. Every project, regardless of size or complexity, is subject to uncertainty. Risk management provides a structured approach for identifying, assessing, and responding to potential threats and opportunities that may impact project objectives.',
+      },
+      {
+        type: 'paragraph',
+        text: 'In this chapter, we explore how project managers can build resilience into their projects through proactive risk identification, analysis, and mitigation strategies.',
+      },
+      {
+        type: 'h3',
+        text: '12.1 Understanding Project Risk',
+      },
+      {
+        type: 'paragraph',
+        text: 'A risk is defined as an uncertain event or condition that, if it occurs, has a positive or negative effect on at least one project objective (such as scope, schedule, cost, or quality).',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Threats, which have a negative impact (e.g., delays, cost overruns, technical failures).',
+          'Or opportunities, which can lead to positive outcomes (e.g., faster delivery, lower costs, improved stakeholder engagement).',
+        ],
+      },
+    ],
+    image: 'https://picsum.photos/seed/project-planning/600/800',
+    imageHint: 'planning board',
+  },
+  'Leadership and team development': {
+    title: 'Chapter 8: Developing High-Performing Teams',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Leadership is the art of motivating a group of people to act towards achieving a common goal. In a business setting, this can mean directing workers and colleagues with a strategy to meet the company\'s needs.',
+      },
+      {
+        type: 'h3',
+        text: '8.1 Styles of Leadership',
+      },
+      {
+        type: 'paragraph',
+        text: 'Different situations call for different styles of leadership. Autocratic, democratic, and laissez-faire are three common styles, each with its own set of strengths and weaknesses.',
+      },
+    ],
+    image: 'https://picsum.photos/seed/leadership/600/800',
+    imageHint: 'team meeting',
+  },
+  'Diversity training': {
+    title: 'Chapter 3: The Importance of a Diverse Workforce',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Diversity in the workplace refers to a workforce that is made up of people with different ages, cultural backgrounds, genders, physical abilities and disabilities, religions, and sexual orientations.',
+      },
+      {
+        type: 'h3',
+        text: '3.1 Benefits of Diversity',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Increased creativity and innovation.',
+          'Improved employee engagement and retention.',
+          'Better decision-making and problem-solving.',
+          'Enhanced company reputation.',
+        ],
+      },
+    ],
+    image: 'https://picsum.photos/seed/diversity/600/800',
+    imageHint: 'diverse team',
+  },
+};
+
 export default function LibraryPage() {
-  const [activeTab, setActiveTab] = useState('Management 101');
+  const [activeTab, setActiveTab] = useState('Project Management Professional');
+  const activeContent = libraryContent[activeTab as keyof typeof libraryContent];
+
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -63,76 +165,37 @@ export default function LibraryPage() {
               <div className="flex items-center gap-4">
                 <BookOpenCheck className="h-8 w-8 text-primary" />
                 <h2 className="text-2xl font-bold tracking-tight">
-                  Chapter 12: Risk Management in Project Environments
+                  {activeContent.title}
                 </h2>
               </div>
               <div className="prose max-w-none text-foreground dark:prose-invert">
-                <p>
-                  Risk management is a critical component of effective project
-                  management. Every project, regardless of size or complexity,
-                  is subject to uncertainty. Risk management provides a
-                  structured approach for identifying, assessing, and responding
-                  to potential threats and opportunities that may impact
-                  project objectives.
-                </p>
-                <p>
-                  In this chapter, we explore how project managers can build
-                  resilience into their projects through proactive risk
-                  identification, analysis, and mitigation strategies.
-                </p>
-                <h3 className="font-semibold mt-4">
-                  12.1 Understanding Project Risk
-                </h3>
-                <p>
-                  A risk is defined as an uncertain event or condition that, if
-                  it occurs, has a positive or negative effect on at least one
-                  project objective (such as scope, schedule, cost, or
-                  quality). Risks can be:
-                </p>
-                <ul>
-                  <li>
-                    Threats, which have a negative impact (e.g., delays, cost
-                    overruns, technical failures).
-                  </li>
-                  <li>
-                    Or opportunities, which can lead to positive outcomes
-                    (e.g., faster delivery, lower costs, improved stakeholder
-                    engagement).
-                  </li>
-                </ul>
-                <p>
-                  It is important to distinguish risks from issues: risks are
-                  potential events that have not yet occurred, while issues are
-                  current problems that need to be addressed.
-                </p>
-                <h3 className="font-semibold mt-4">
-                  12.2 Understanding Risk Management
-                </h3>
-                <p>
-                  The risk management process typically involves a series of
-                  structured steps that help project teams proactively address
-                  uncertainties. These steps include:
-                </p>
-                <ul>
-                  <li>
-                    <strong>Risk Identification:</strong> This step involves
-                    systematically identifying potential risks that could affect
-                    the project. Techniques such as brainstorming, expert
-                    interviews, checklists, and assumption analysis are
-                    commonly used.
-                  </li>
-                </ul>
+                {activeContent.content.map((item, index) => {
+                  if (item.type === 'paragraph') {
+                    return <p key={index}>{item.text}</p>;
+                  }
+                  if (item.type === 'h3') {
+                    return <h3 key={index} className="font-semibold mt-4">{item.text}</h3>;
+                  }
+                  if (item.type === 'ul') {
+                    return (
+                      <ul key={index}>
+                        {item.items.map((li, i) => <li key={i}>{li}</li>)}
+                      </ul>
+                    );
+                  }
+                  return null;
+                })}
               </div>
             </div>
             <div className="relative space-y-4">
               <Separator orientation="vertical" className="absolute left-0 h-full hidden lg:block -ml-4" />
               <Image
-                src="https://picsum.photos/seed/rainy-work/600/800"
-                alt="Illustration of a person working on a laptop in a stylized outdoor setting with rain."
+                src={activeContent.image}
+                alt={activeContent.title}
                 width={600}
                 height={800}
                 className="rounded-lg object-cover w-full h-auto"
-                data-ai-hint="man working rainy"
+                data-ai-hint={activeContent.imageHint}
               />
               <div className="relative mt-[-4rem]">
                  <div className="absolute bottom-12 right-4 flex items-end">

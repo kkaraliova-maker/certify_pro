@@ -139,53 +139,46 @@ function TestsIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export const icons = { LecturesIcon, ExamsIcon, ExercisesIcon, TestsIcon };
 
+// Total: 120. Completed: 67, In Progress/Not Started: 53
 export const lecturesData = [
     {
-      semester: 'Semester 1: Foundations',
+      semester: 'Semester 1: Foundations (15/30 Completed)',
       lectures: [
-        { title: 'Introduction to Project Management', status: 'completed' },
-        { title: 'Project Lifecycle and Organization', status: 'completed' },
-        { title: 'Project Management Processes', status: 'in_progress' },
+        ...Array.from({ length: 15 }, (_, i) => ({ title: `Introduction to Topic ${i + 1}`, status: 'completed' })),
+        ...Array.from({ length: 15 }, (_, i) => ({ title: `Core Principles ${i + 1}`, status: 'not_started' })),
       ],
     },
     {
-      semester: 'Semester 2: Core Knowledge Areas',
+      semester: 'Semester 2: Core Knowledge Areas (22/40 Completed)',
       lectures: [
-        { title: 'Project Integration Management', status: 'not_started' },
-        { title: 'Project Scope Management', status: 'not_started' },
-        { title: 'Project Schedule Management', status: 'not_started' },
+        ...Array.from({ length: 22 }, (_, i) => ({ title: `Integration Management ${i + 1}`, status: 'completed' })),
+        { title: 'Scope Management Intro', status: 'in_progress' },
+        ...Array.from({ length: 17 }, (_, i) => ({ title: `Schedule Management ${i + 1}`, status: 'not_started' })),
       ],
     },
+    {
+      semester: 'Semester 3: Advanced Topics (30/50 Completed)',
+      lectures: [
+         ...Array.from({ length: 30 }, (_, i) => ({ title: `Advanced Concept ${i + 1}`, status: 'completed' })),
+         ...Array.from({ length: 20 }, (_, i) => ({ title: `Expert Topic ${i + 1}`, status: 'not_started' })),
+      ]
+    }
 ];
   
+// Total: 70. Passed: 32, Awaiting: 38
 export const examsData = {
-    passed: [
-        { title: 'Midterm Exam 1', score: '88%' },
-        { title: 'Quiz: Agile Principles', score: '92%' },
-    ],
-    awaiting: [
-        { title: 'Final Exam', deadline: '2024-07-20' },
-        { title: 'Case Study Submission', deadline: '2024-07-25' },
-    ],
+    passed: Array.from({ length: 32 }, (_, i) => ({ title: `Midterm Exam ${i + 1}`, score: `${Math.floor(Math.random() * 20) + 80}%` })),
+    awaiting: Array.from({ length: 38 }, (_, i) => ({ title: `Final Exam Prep ${i + 1}`, deadline: `2024-08-${(i % 30) + 1}` })),
 };
 
+// Total: 56. Passed: 11, Awaiting: 45
 export const exercisesData = {
-    passed: [
-        { title: 'Exercise 1: WBS Creation', score: '95%' },
-        { title: 'Exercise 2: Risk Register', score: '89%' },
-    ],
-    awaiting: [
-        { title: 'Exercise 3: Stakeholder Analysis', deadline: '2024-07-15' },
-        { title: 'Exercise 4: Budget Estimation', deadline: '2024-07-22' },
-    ],
+    passed: Array.from({ length: 11 }, (_, i) => ({ title: `Exercise ${i + 1}: WBS Creation`, score: `${Math.floor(Math.random() * 15) + 85}%` })),
+    awaiting: Array.from({ length: 45 }, (_, i) => ({ title: `Exercise ${i + 12}: Stakeholder Analysis`, deadline: `2024-09-${(i % 30) + 1}` })),
 };
 
+// Total: 18. Passed: 8, Awaiting: 10
 export const testsData = {
-    passed: [
-        { title: 'Test 1: Project Initiation', score: '85%' },
-    ],
-    awaiting: [
-        { title: 'Test 2: Scope and Schedule', deadline: '2024-07-18' },
-        { title: 'Test 3: Cost and Quality', deadline: '2024-07-30' },
-    ],
+    passed: Array.from({ length: 8 }, (_, i) => ({ title: `Test ${i + 1}: Project Initiation`, score: `${Math.floor(Math.random() * 25) + 75}%` })),
+    awaiting: Array.from({ length: 10 }, (_, i) => ({ title: `Test ${i + 9}: Scope and Schedule`, deadline: `2024-07-${(i % 12) + 18}` })),
 };

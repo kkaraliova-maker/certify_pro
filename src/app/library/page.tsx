@@ -204,7 +204,7 @@ export default function LibraryPage() {
                     </div>
                  </div>
                  <Image 
-                    src="https://storage.googleapis.com/stabl-media/misc/raccoon.png" 
+                    src="/images/raccoon.png"
                     alt="Raccoon mascot"
                     width={120}
                     height={120}

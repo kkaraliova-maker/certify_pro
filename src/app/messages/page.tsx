@@ -27,7 +27,7 @@ const conversations = [
   },
   {
     name: 'AI Coach',
-    avatar: 'https://storage.googleapis.com/stabl-media/misc/raccoon.png',
+    avatar: '/images/raccoon.png',
     lastMessage: 'Reminder: Your practice exam is scheduled for tomorrow.',
     time: 'Yesterday',
     unread: 1,

@@ -150,7 +150,7 @@ export default function AiCoachPage() {
                   <div key={index} className={`flex items-end gap-2 ${msg.isMe ? 'justify-end' : ''}`}>
                       {!msg.isMe && (
                           <Avatar className="h-8 w-8">
-                              <AvatarImage src="https://storage.googleapis.com/stabl-media/misc/raccoon.png" alt="AI Coach" data-ai-hint="mascot illustration" />
+                              <AvatarImage src="/images/raccoon.png" alt="AI Coach" data-ai-hint="mascot illustration" />
                               <AvatarFallback>AI</AvatarFallback>
                           </Avatar>
                       )}

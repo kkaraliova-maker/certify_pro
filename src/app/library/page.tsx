@@ -4,14 +4,10 @@ import { useState } from 'react';
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpenCheck, Heart, Bookmark } from 'lucide-react';
-import Image from 'next/image';
-import { Separator } from '@/components/ui/separator';
+import { BookOpenCheck, Heart, Bookmark, ArrowRight } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const tabs = [
   'Management 101',
@@ -41,9 +37,11 @@ const libraryContent = {
           'Controlling: Monitoring activities to ensure they are accomplished as planned.',
         ],
       },
+      {
+        type: 'paragraph',
+        text: 'Mastery of these four functions is essential for any aspiring manager. They are not performed in a rigid sequence but are intertwined and continuously adjusted as circumstances change.',
+      }
     ],
-    image: 'https://picsum.photos/seed/business-strategy/600/800',
-    imageHint: 'business strategy',
   },
   'Project Management Professional': {
     title: 'Chapter 12: Risk Management in Project Environments',
@@ -62,7 +60,7 @@ const libraryContent = {
       },
       {
         type: 'paragraph',
-        text: 'A risk is defined as an uncertain event or condition that, if it occurs, has a positive or negative effect on at least one project objective (such as scope, schedule, cost, or quality).',
+        text: 'A risk is defined as an uncertain event or condition that, if it occurs, has a positive or negative effect on at least one project objective (such as scope, schedule, cost, or quality). Risks can be categorized as:',
       },
       {
         type: 'ul',
@@ -71,9 +69,11 @@ const libraryContent = {
           'Or opportunities, which can lead to positive outcomes (e.g., faster delivery, lower costs, improved stakeholder engagement).',
         ],
       },
+       {
+        type: 'paragraph',
+        text: 'The process involves not just avoiding negative impacts but also exploiting positive ones. A robust risk management plan is a sign of a mature project management practice.'
+      }
     ],
-    image: 'https://picsum.photos/seed/gantt-chart/600/800',
-    imageHint: 'gantt chart',
   },
   'Leadership and team development': {
     title: 'Chapter 8: Developing High-Performing Teams',
@@ -88,11 +88,17 @@ const libraryContent = {
       },
       {
         type: 'paragraph',
-        text: 'Different situations call for different styles of leadership. Autocratic, democratic, and laissez-faire are three common styles, each with its own set of strengths and weaknesses.',
+        text: 'Different situations call for different styles of leadership. Autocratic, democratic, and laissez-faire are three common styles, each with its own set of strengths and weaknesses. Effective leaders often adapt their style to the context and the team they are leading.',
       },
+      {
+        type: 'h3',
+        text: '8.2 Building Trust',
+      },
+       {
+        type: 'paragraph',
+        text: 'Trust is the foundation of any high-performing team. Leaders can build trust by being transparent, reliable, and demonstrating genuine care for their team members\' well-being and professional growth.'
+      }
     ],
-    image: 'https://picsum.photos/seed/team-collaboration/600/800',
-    imageHint: 'team collaboration',
   },
   'Diversity training': {
     title: 'Chapter 3: The Importance of a Diverse Workforce',
@@ -108,22 +114,31 @@ const libraryContent = {
       {
         type: 'ul',
         items: [
-          'Increased creativity and innovation.',
-          'Improved employee engagement and retention.',
-          'Better decision-making and problem-solving.',
-          'Enhanced company reputation.',
+          'Increased creativity and innovation from a wider range of perspectives.',
+          'Improved employee engagement and retention as people feel valued.',
+          'Better decision-making and problem-solving due to diverse viewpoints.',
+          'Enhanced company reputation and attractiveness to top talent.',
         ],
       },
+      {
+        type: 'paragraph',
+        text: 'However, simply having a diverse team is not enough. It must be paired with a culture of inclusion, where all employees feel respected, valued, and empowered to contribute their unique insights.'
+      }
     ],
-    image: 'https://picsum.photos/seed/inclusive-workplace/600/800',
-    imageHint: 'inclusive workplace',
   },
 };
 
 export default function LibraryPage() {
   const [activeTab, setActiveTab] = useState('Project Management Professional');
   const activeContent = libraryContent[activeTab as keyof typeof libraryContent];
+  const { toast } = useToast();
 
+  const handleNextPage = () => {
+    toast({
+      title: 'Demo Mode',
+      description: 'This function is not available in demo mode.',
+    });
+  }
 
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6">
@@ -160,58 +175,35 @@ export default function LibraryPage() {
 
       <Card>
         <CardContent className="p-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 space-y-6">
-              <div className="flex items-center gap-4">
-                <BookOpenCheck className="h-8 w-8 text-primary" />
-                <h2 className="text-2xl font-bold tracking-tight">
-                  {activeContent.title}
-                </h2>
-              </div>
-              <div className="prose max-w-none text-foreground dark:prose-invert">
-                {activeContent.content.map((item, index) => {
-                  if (item.type === 'paragraph') {
-                    return <p key={index}>{item.text}</p>;
-                  }
-                  if (item.type === 'h3') {
-                    return <h3 key={index} className="font-semibold mt-4">{item.text}</h3>;
-                  }
-                  if (item.type === 'ul') {
-                    return (
-                      <ul key={index}>
-                        {item.items.map((li, i) => <li key={i}>{li}</li>)}
-                      </ul>
-                    );
-                  }
-                  return null;
-                })}
-              </div>
+          <div className="space-y-6">
+            <div className="flex items-center gap-4">
+              <BookOpenCheck className="h-8 w-8 text-primary" />
+              <h2 className="text-2xl font-bold tracking-tight">
+                {activeContent.title}
+              </h2>
             </div>
-            <div className="relative space-y-4">
-              <Separator orientation="vertical" className="absolute left-0 h-full hidden lg:block -ml-4" />
-              <Image
-                src={activeContent.image}
-                alt={activeContent.title}
-                width={600}
-                height={800}
-                className="rounded-lg object-cover w-full h-auto"
-                data-ai-hint={activeContent.imageHint}
-              />
-              <div className="relative mt-[-4rem]">
-                 <div className="absolute bottom-12 right-4 flex items-end">
-                    <div className="bg-blue-500 text-white p-3 rounded-lg rounded-br-none shadow-lg max-w-xs">
-                        <p className="font-bold text-sm">Only 2 tasks left to get a new achievement!</p>
-                    </div>
-                 </div>
-                 <Image 
-                    src="/images/raccoon.png"
-                    alt="Raccoon mascot"
-                    width={120}
-                    height={120}
-                    className="absolute bottom-0 right-0"
-                    data-ai-hint="mascot animal"
-                 />
-              </div>
+            <div className="prose max-w-none text-foreground dark:prose-invert">
+              {activeContent.content.map((item, index) => {
+                if (item.type === 'paragraph') {
+                  return <p key={index}>{item.text}</p>;
+                }
+                if (item.type === 'h3') {
+                  return <h3 key={index} className="font-semibold mt-4">{item.text}</h3>;
+                }
+                if (item.type === 'ul') {
+                  return (
+                    <ul key={index} className="list-disc pl-5 space-y-1">
+                      {item.items.map((li, i) => <li key={i}>{li}</li>)}
+                    </ul>
+                  );
+                }
+                return null;
+              })}
+            </div>
+            <div className="flex justify-end mt-8">
+              <Button onClick={handleNextPage}>
+                Next Chapter <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
             </div>
           </div>
         </CardContent>

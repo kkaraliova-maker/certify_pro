@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, Circle, Clock } from 'lucide-react';
 import { lecturesData } from '../data';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 const statusMap = {
     completed: { icon: CheckCircle2, color: 'text-green-500', label: 'Completed' },
@@ -16,6 +17,14 @@ const statusMap = {
 const MAX_VISIBLE = 7;
 
 export function LecturesSheetContent() {
+    const [openAccordions, setOpenAccordions] = useState<string[]>([]);
+
+    const toggleAccordion = (value: string) => {
+        setOpenAccordions(prev => 
+            prev.includes(value) ? prev.filter(item => item !== value) : [...prev, value]
+        );
+    };
+
     return (
         <>
             <SheetHeader className="p-6 pb-4">
@@ -29,6 +38,7 @@ export function LecturesSheetContent() {
                     {lecturesData.map((semester, index) => {
                         const visibleLectures = semester.lectures.slice(0, MAX_VISIBLE);
                         const hiddenLectures = semester.lectures.slice(MAX_VISIBLE);
+                        const accordionValue = `sub-item-${index}`;
 
                         return (
                         <AccordionItem value={`item-${index}`} key={index}>
@@ -51,9 +61,11 @@ export function LecturesSheetContent() {
                                     </ul>
                                 </div>
                                 {hiddenLectures.length > 0 && (
-                                    <Accordion type="single" collapsible className="w-full mt-2">
-                                        <AccordionItem value="item-1" className="border-none">
-                                            <AccordionTrigger className="text-sm justify-center py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180">Show more</AccordionTrigger>
+                                    <Accordion type="single" collapsible className="w-full mt-2" onValueChange={() => toggleAccordion(accordionValue)} value={openAccordions.includes(accordionValue) ? accordionValue : undefined}>
+                                        <AccordionItem value={accordionValue} className="border-none">
+                                            <AccordionTrigger className="text-sm justify-center py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                                                {openAccordions.includes(accordionValue) ? 'Show less' : 'Show more'}
+                                            </AccordionTrigger>
                                             <AccordionContent>
                                                 <ul className="space-y-3 pt-2">
                                                     {hiddenLectures.map((lecture, lectureIndex) => {

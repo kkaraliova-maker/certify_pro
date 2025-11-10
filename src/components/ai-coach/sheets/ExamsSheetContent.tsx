@@ -8,10 +8,14 @@ import { examsData } from '../data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
 const MAX_VISIBLE = 7;
 
 export function ExamsSheetContent() {
+    const [openAccordion, setOpenAccordion] = useState<string | undefined>();
+    const [openAwaitingAccordion, setOpenAwaitingAccordion] = useState<string | undefined>();
+
     const visiblePassed = examsData.passed.slice(0, MAX_VISIBLE);
     const hiddenPassed = examsData.passed.slice(MAX_VISIBLE);
 
@@ -44,9 +48,11 @@ export function ExamsSheetContent() {
                             </ul>
                         </div>
                         {hiddenPassed.length > 0 && (
-                             <Accordion type="single" collapsible className="w-full mt-2">
+                             <Accordion type="single" collapsible className="w-full mt-2" onValueChange={setOpenAccordion}>
                                 <AccordionItem value="item-1" className="border-none">
-                                    <AccordionTrigger className="text-sm justify-center py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180">Show more</AccordionTrigger>
+                                    <AccordionTrigger className="text-sm justify-center py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                                        {openAccordion === 'item-1' ? 'Show less' : 'Show more'}
+                                    </AccordionTrigger>
                                     <AccordionContent>
                                         <ul className="space-y-3 pt-2">
                                         {hiddenPassed.map((exam, index) => (
@@ -83,9 +89,11 @@ export function ExamsSheetContent() {
                             </ul>
                         </div>
                          {hiddenAwaiting.length > 0 && (
-                             <Accordion type="single" collapsible className="w-full mt-2">
+                             <Accordion type="single" collapsible className="w-full mt-2" onValueChange={setOpenAwaitingAccordion}>
                                 <AccordionItem value="item-1" className="border-none">
-                                    <AccordionTrigger className="text-sm justify-center py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180">Show more</AccordionTrigger>
+                                <AccordionTrigger className="text-sm justify-center py-2 hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                                        {openAwaitingAccordion === 'item-1' ? 'Show less' : 'Show more'}
+                                    </AccordionTrigger>
                                     <AccordionContent>
                                         <ul className="space-y-3 pt-2">
                                         {hiddenAwaiting.map((exam, index) => (
